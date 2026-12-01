@@ -30,14 +30,22 @@ jobs:
     steps:
     - name: Checkout Repository
       uses: actions/checkout@v2
-    
+
     - name: Set up postgres
-      uses: ikalnytskyi/action-setup-postgres@v7
+      uses: ikalnytskyi/action-setup-postgres@v9
       with:
         username: postgres
         password: postgres
         database: xrates
-        postgres-version: 14
+        max-connections: 200
+        postgres-version: "15"
+      id: postgres
+
+    - run: psql ${{ steps.postgres.outputs.connection-uri }} -c "SELECT 1"
+    - run: psql service=${{ steps.postgres.outputs.service-name }} -c "SELECT 1"
+    - run: psql -c "SELECT 1"
+      env:
+        PGSERVICE: ${{ steps.postgres.outputs.service-name }}
 
     - name: Set up redis
       uses: shogo82148/actions-setup-redis@v1

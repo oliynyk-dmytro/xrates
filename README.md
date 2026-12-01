@@ -88,6 +88,3 @@ python3 xrates/manage.py runserver
 
 MIT — do whatever you want but don’t blame me :)
 
-## TODO
-
-- fix postgres github ci
